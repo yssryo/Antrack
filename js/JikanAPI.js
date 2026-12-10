@@ -1,4 +1,6 @@
-    
+const delay = ms => new Promise((resolve) => setTimeout(resolve, ms));
+
+
 function loadAnimeTop() {
     const urlTop = `https://api.jikan.moe/v4/top/anime`
     fetch(urlTop)
@@ -32,7 +34,11 @@ function showToPage(animeList) {
     container.innerHTML = contentHtml;
 }
 
-document.addEventListener(`DOMContentLoaded`, loadAnimeTop);
+document.addEventListener(`DOMContentLoaded`, async () => {
+    loadAnimeTop();
+    await delay(500);
+    LoadAnimeUpcoming();
+});
 
 
 
