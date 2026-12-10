@@ -9,6 +9,27 @@ html {
     width: 100%;
 }
 
+@font-face {
+    font-family: "linotype";
+    src: url("../src/font/Linotype\ Didot\ Roman.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "zzz_en";
+    src: url("../src/font/en-us.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "zzz_jp";
+    src: url("../src/font/ja-jp.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
 
 :root {
     /* background */
@@ -49,20 +70,19 @@ body::-webkit-scrollbar {
     align-items: flex-end;
     justify-self: center;
     justify-content: space-between;
-    margin: 20px;
+    margin: 20px 20px 20px 20px;
     padding: 5px;
     height : 60px;
-    width: 96%;
     min-width: 300px;
     border-radius: 10px;
     background: var(--surface);
 }
 
 .logo {
- font-family: "linotype", serif;
+ font-family: "linotype";
  color: var(--accent);
  font-size: 30px;
- padding: 0px 0px 0px 10px;
+ padding: 0px 0px 5px 10px;
 }
 
 .logo span {
@@ -349,8 +369,8 @@ body::-webkit-scrollbar {
     }
 
     .logo {
-        font-size: 19px;
-        padding-left:8px;
+        font-size: 25px;
+        padding: 0px 0px 3px 10px;
         margin-right: 10px;
     }
 
@@ -442,7 +462,7 @@ body::-webkit-scrollbar {
     }
 
     .navbar {
-        width: 90%;
+
         display: flex;
         align-items: center;
         /* border:2px solid var(--rating); */

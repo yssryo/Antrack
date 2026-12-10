@@ -1,12 +1,14 @@
 const delay = ms => new Promise((resolve) => setTimeout(resolve, ms));
+const Base_API = `https://api.tenrai.org/v1/`
+const Base_API_Jikan = `https://api.jikan.moe/v4/`
 
 
 function loadAnimeTop() {
-    const urlTop = `https://api.jikan.moe/v4/top/anime`
+    const urlTop = `${Base_API}top/anime`
     fetch(urlTop)
     .then(response => response.json())
     .then(responseObj => {
-        const topTen = responseObj.data ? responseObj.data.slice(0, 16) : [];
+        const topTen = responseObj.data ? responseObj.data.slice(0, 12) : [];
         showToPage(topTen);
     })
     .catch(error => console.error("something went wrong:", error))
@@ -26,7 +28,7 @@ function showToPage(animeList) {
             </a>
             <div class="text-wrapper">
             <h1 class="anime-title">${anime.title_english}</h1>
-            <p class="anime-score">${anime.score || `N/A`}</p>
+            <p class="anime-score" style="text-align: center;">${anime.score || `N/A`}</p>
             </div>
         </div>
         `;
@@ -44,7 +46,7 @@ document.addEventListener(`DOMContentLoaded`, async () => {
 
 
 async function LoadAnimeUpcoming(upcoming) {
-    const urlUpcoming = `https://api.jikan.moe/v4/seasons/upcoming`;
+    const urlUpcoming = `${Base_API}seasons/upcoming`;
     try {
         const response = await fetch(urlUpcoming);
         if (!response.ok) {
