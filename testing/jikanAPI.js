@@ -40,21 +40,30 @@
 
 
 
-
+const API_url = `https://api.tenrai.org/v1/`
 
 function loadAnime() {
-    const keyWord = document.getElementById("searchingAnime").value;
+  const inputEL = document.getElementById("searching");
+  const resultBox = document.getElementById("result");
+
+  if(!inputEL || !resultBox) {
+    console.error("missing #searching or #result in html");
+    return;
+  }
+  const keyWord = inputEL.value.trim();
     if(!keyWord) {
         alert("apa yang harus di cari?");
         return;
     }
-    const urlOverall   = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(keyWord)}&limit=5`;
-    fetch(urlOverall)
+
+    const urlOverall   = `${API_url}anime?q=${encodeURIComponent(keyWord)}&limit=5`;
+
+  fetch(urlOverall) 
     .then(response => response.json())
-    .then(responseObj => {
-            const animeList = responseObj.data;
-                if(!animeList || animeList.length === 0) {
-                    document.getElementById("animecard").innerHTML = "<h1>your anime not founded</h1>";
+        .then(responseObj => { 
+           const animeList = responseObj.data; 
+            if(!animeList || animeList.length === 0) {
+                    resultBox.innerHTML = "<h1>your anime not found</h1>";
                     return;
                 }
 
@@ -63,39 +72,31 @@ function loadAnime() {
             const title     = anime.title;
             const synopsis  = anime.synopsis;
             const linkImg   = anime.images?.jpg?.large_image_url || anime.images?.jpg?.image.url;
-            const card      = document.getElementById("animeCard");
-
-
-        card.innerHTML = `
+      resultBox.innerHTML = `
         <div class="container-anime">
         <img src="${linkImg}" alt="Poster ${title}" class="poster-anime">
         <h2 class="title-anime">${title}</h2>
         <h1 class="synopsis-anime">${synopsis}</h1>
         <div id="statBox">loading....</div>
         </div>
-        `;
-
-        return fetch(`https://api.jikan.moe/v4/anime/${animeId}/statistics`)
+      `;
+        return fetch(`${API_url}anime/${animeId}/statistics`)
+          .then(response => {
+           if (!response.ok) throw new Error(`HTTPS error: ${response.status}`);
+             return response.json();
+            })
     })
-    .then(response => response.json())
-    .then(responseObj => 
-    {
+      .then(responseObj => {
         console.log("Isi Respon Statistik:", responseObj);
-        const statistic     = responseObj.data;
-        const viewer        = statistic.watching;
-        const total         = statistic.total;
-        const statBox       = document.getElementById("statBox");
-        
-        const scoreHere     = statistic?.scores && statistic?.score?.length > 9;
-
-        const scoreArray    = statistic?.scores?.find(item => item.score === 10);
-        let textScore = "";
-        if(scoreArray) {
-            textScore = `<ul>score: <br> ${scoreArray.score} <br> ${scoreArray.votes.toLocaleString()} user</ul>`;
-        } else {
-            textScore = `<ul>Belum ada data rating (Anime belum rilis/belum dinilai)</ul>`;
-        }
-
+          const statistic     = responseObj.data || {};
+          const viewer        = statistic.watching || 0;
+          const total         = statistic.total || 0;
+          const statBox       = document.getElementById("statBox");
+        if(!statBox)return;
+          const scoreArray    = statistic?.scores?.find(item => item.score === 10);
+          let textScore = scoreArray
+            ?`<ul>score: <br>${scoreArray.score}<br> ${scoreArray.votes.toLocaleString()} user</ul>`
+            : `<ul>Belum ada data rating (anime belum rilis/belum dinilai)</ul>`;
         statBox.innerHTML = 
         `
         <p><strong>current viewer:</strong> ${viewer.toLocaleString()} user</p>

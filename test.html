@@ -6,9 +6,13 @@
     <title>Document</title>
 </head>
 <body>
-    <input type="text" placeholder="search your anime here">
-    <button onclick="loadAnime()">test</button>
+    <input type="search" id="searching" placeholder="search your anime here">
+    <button type="button" onclick="loadAnime()">test</button>
 
-    <script src="/testing/jikanAPI.js"></script>
+    <main>
+      <div id="result"></div>
+    </main>
+
+    <script src="testing/jikanAPI.js"></script>
 </body>
 </html>
