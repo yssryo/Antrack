@@ -1,14 +1,13 @@
 const delay = ms => new Promise((resolve) => setTimeout(resolve, ms));
 const Base_API = `https://api.tenrai.org/v1/`
-const Base_API_Jikan = `https://api.jikan.moe/v4/`
 
 
-function loadAnimeTop() {
+function loadAnimeTop(page = 1) {
     const urlTop = `${Base_API}top/anime`
     fetch(urlTop)
     .then(response => response.json())
     .then(responseObj => {
-        const topTen = responseObj.data ? responseObj.data.slice(0, 12) : [];
+        const topTen = responseObj.data ? responseObj.data.slice(0, 2) : [];
         showToPage(topTen);
     })
     .catch(error => console.error("something went wrong:", error))
@@ -26,9 +25,6 @@ function showToPage(animeList) {
             <a href="${anime.url}" class="image-link">
             <img src="${anime.images.jpg.large_image_url}" alt="${anime.title}" class="card-image"></img>
             </a>
-            <div class="text-wrapper">
-            <h1 class="anime-title">${anime.title_english}</h1>
-            <p class="anime-score" style="text-align: center;">${anime.score || `N/A`}</p>
             </div>
         </div>
         `;

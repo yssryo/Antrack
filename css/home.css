@@ -285,21 +285,21 @@ body::-webkit-scrollbar {
 
 .card-image{
     height: clamp(300px, 20vw, 800px);
-    width: auto;
+    width: 183px;
     object-fit: cover;
-    border-radius: 10px;
 }
 
 #card-topA {
     display: grid;
-    grid-template-rows: auto auto;
     grid-auto-flow: column;
-    grid-auto-columns: 264px;
-    overflow-x: auto;
+    grid-template-rows: auto;
+    grid-auto-columns: minmax(180px, 264);
     justify-content: start;
+    justify-items: center;
+    overflow-x: auto;
     overflow-y: hidden;
     scroll-behavior: smooth;
-    gap: 30px;
+    gap: 20px 10px;
     width: 100%;
     max-width: 10000px;
 }
@@ -308,7 +308,7 @@ body::-webkit-scrollbar {
     display: none;
 }
 
-
+ 
 .anime-card {
     font-family: "zzz";
     font-size: 13px;
@@ -321,12 +321,12 @@ body::-webkit-scrollbar {
     gap: 2px;
     text-align: center;
     margin: 0;
-}
+    display: grid;
+} 
 
 .image-link {
-    display: block;
     width: 100%;
-    justify-items: center;
+    align-self: center;
 }
 
 .h1A {
@@ -462,10 +462,8 @@ body::-webkit-scrollbar {
     }
 
     .navbar {
-
         display: flex;
         align-items: center;
-        /* border:2px solid var(--rating); */
     }
 
     .line {
@@ -479,10 +477,10 @@ body::-webkit-scrollbar {
 
     #card-topA {
         display: grid;
-        grid-template-rows: auto auto ;
+        grid-template-rows: auto;
         grid-auto-flow: column ;
         grid-auto-columns: 120px;
-        gap: 30px ;
+        gap: 40px;
         padding: 10px ;
         overflow-x: auto;
         justify-content: start;
@@ -500,19 +498,17 @@ body::-webkit-scrollbar {
     .anime-card {
         display: flex ;
         flex-direction: column ;
-        width: 100% ;
+        width: 125%;
         object-fit: cover;
-        border-radius: 8px;
         padding: 0 ;
         margin-top: 0;
         flex: 0 0 auto;
     }
     .card-image {
         width: 100%;
-        height: 140px;
-        aspect-ratio: 3/4;
+        height: 283px;
+        aspect-ratio: 3 / 4;
         object-fit: cover;
-        border-radius: 6px;
     }
 
     .text-wrapper {
