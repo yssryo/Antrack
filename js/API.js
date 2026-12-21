@@ -2,12 +2,12 @@ const delay = ms => new Promise((resolve) => setTimeout(resolve, ms));
 const Base_API = `https://api.tenrai.org/v1/`
 
 
-function loadAnimeTop(page = 1) {
+function loadAnimeTop() {
     const urlTop = `${Base_API}top/anime`
     fetch(urlTop)
     .then(response => response.json())
     .then(responseObj => {
-        const topTen = responseObj.data ? responseObj.data.slice(0, 2) : [];
+        const topTen = responseObj.data ? responseObj.data.slice(0, 6) : [];
         showToPage(topTen);
     })
     .catch(error => console.error("something went wrong:", error))
@@ -59,3 +59,10 @@ async function LoadAnimeUpcoming(upcoming) {
 };
 
 LoadAnimeUpcoming();
+
+
+
+
+function showMore() {
+  
+}
